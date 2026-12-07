@@ -1,0 +1,9 @@
+# 秘密情報
+.env
+**/.env
+
+# Node
+node_modules/
+
+# エディタ
+*.swp

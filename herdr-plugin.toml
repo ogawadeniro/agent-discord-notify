@@ -1,0 +1,15 @@
+id = "dotfiles.agent-discord-notify"
+name = "Agent Discord Notify"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Notify Discord when an agent is done or blocked"
+platforms = ["linux"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["node", "notify.mjs"]
+
+[[actions]]
+id = "test"
+title = "Send test notification to Discord"
+command = ["node", "notify.mjs", "--test"]
