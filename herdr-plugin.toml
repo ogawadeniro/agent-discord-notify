@@ -1,8 +1,8 @@
 id = "dotfiles.agent-discord-notify"
 name = "Agent Discord Notify"
-version = "0.1.0"
+version = "0.1.1"
 min_herdr_version = "0.9.5"
-description = "Notify Discord when an agent is done or blocked"
+description = "Notify Discord when an agent is done, idle after working, or blocked"
 platforms = ["linux"]
 
 [[events]]

@@ -4,10 +4,13 @@ Herdr のエージェント状態が `done` または `blocked` になったと�
 
 ## 通知する状態
 
-- `done` — 完了（緑）
+- `done` — 未読の完了（緑）
 - `blocked` — 承認待ち・入力待ち（赤）
+- `working` → `idle` — 見ているペインの完了（緑）
 
-`working` / `idle` / `unknown` は通知しない。
+`working` 単体や `unknown` は通知しない。
+Herdrは「見ているペインの完了」を `done` ではなく `idle` にすることがあるため、
+前回状態が `working` のときの `idle` も完了として扱う。
 
 ## セットアップ
 
@@ -56,7 +59,9 @@ node notify.mjs --dry-run
 - 通知が来ない: `DISCORD_WEBHOOK_URL` が設定されているか確認
 - ログ: `herdr plugin log list --plugin dotfiles.agent-discord-notify`
 - Webhook URLが漏れた: DiscordでWebhookを削除して作り直す（URLは再発行される）
-- レート制限: `done`/`blocked` のみなので通常は問題ない
+- レート制限: 完了/承認待ちのみなので通常は問題ない
+- 受信状態を確認したい: `.env` に `HERDR_NOTIFY_DEBUG=1` を追加し、`herdr plugin log list --plugin dotfiles.agent-discord-notify` を見る
+- 前回状態: `HERDR_PLUGIN_STATE_DIR/state.json` にペインごとの状態を保存
 
 ## セキュリティ
 
